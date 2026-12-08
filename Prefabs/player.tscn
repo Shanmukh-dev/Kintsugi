@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c4x84rus4174b"]
+
+[ext_resource type="Script" uid="uid://cawyjv4yy5m4l" path="res://Scripts/player.gd" id="1_5wxv7"]
+[ext_resource type="Texture2D" uid="uid://b3g1filfnfxhn" path="res://icon.svg" id="2_y5hcb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3owqy"]
+radius = 67.47592
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1439445838]
+script = ExtResource("1_5wxv7")
+max_speed = 555.0
+acceleration = 2120.0
+deceleration = 4050.0
+move_left_action = &"Left"
+move_right_action = &"Right"
+move_up_action = &"Up"
+move_down_action = &"Down"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=972521080]
+texture = ExtResource("2_y5hcb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1230877826]
+shape = SubResource("CircleShape2D_3owqy")

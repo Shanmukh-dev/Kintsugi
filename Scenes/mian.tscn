@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c42l7vwrqqy4u"]
+
+[ext_resource type="PackedScene" uid="uid://c4x84rus4174b" path="res://Prefabs/player.tscn" id="1_juqy7"]
+
+[node name="Mian" type="Node2D" unique_id=1397390387]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=390149485]
+
+[node name="CharacterBody2D" parent="." unique_id=1439445838 instance=ExtResource("1_juqy7")]
+position = Vector2(-1, -14)
