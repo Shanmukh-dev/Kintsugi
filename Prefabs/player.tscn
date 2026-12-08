@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b3g1filfnfxhn" path="res://icon.svg" id="2_y5hcb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3owqy"]
-radius = 67.47592
+radius = 28.442924
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1439445838]
 script = ExtResource("1_5wxv7")
@@ -17,6 +17,7 @@ move_up_action = &"Up"
 move_down_action = &"Down"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=972521080]
+scale = Vector2(0.421875, 0.421875)
 texture = ExtResource("2_y5hcb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1230877826]
