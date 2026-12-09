@@ -9,10 +9,10 @@ extends CharacterBody2D
 var max_speed: float = 110.0
 ## Rate at which the player reaches max_speed (pixels per second^2).
 @export_range(0.0, 10000.0, 10.0, "or_greater", "suffix:px/s²")
-var acceleration: float = 900.0
+var acceleration: float = 10000.0
 ## Rate at which the player slows to a stop when no input is held (pixels per second^2).
 @export_range(0.0, 10000.0, 10.0, "or_greater", "suffix:px/s²")
-var deceleration: float = 1400.0
+var deceleration: float = 10000.0
 
 @export_group("Input Actions")
 ## Action names from Project Settings -> Input Map.
@@ -58,6 +58,12 @@ func _physics_process(delta: float) -> void:
 	if input_direction != Vector2.ZERO:
 		facing_direction = input_direction.normalized()
 		var target_velocity := input_direction * max_speed
+		# Redirect or brake existing momentum when turning/reversing so movement never feels icy.
+		var forward_speed := velocity.dot(facing_direction)
+		if forward_speed < 0.0:
+			velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
+		else:
+			velocity = facing_direction * forward_speed
 		velocity = velocity.move_toward(target_velocity, acceleration * delta)
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)

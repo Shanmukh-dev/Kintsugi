@@ -89,8 +89,6 @@ table_id = 2
 [node name="Player" parent="World" unique_id=1729443226 instance=ExtResource("1_player")]
 position = Vector2(320, 320)
 max_speed = 180.0
-acceleration = 6790.0
-deceleration = 2670.0
 
 [node name="Entrance" type="Marker2D" parent="." unique_id=78483832]
 position = Vector2(660, 330)

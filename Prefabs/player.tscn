@@ -1,16 +1,18 @@
 [gd_scene format=3 uid="uid://c4x84rus4174b"]
 
-[ext_resource type="Script" path="res://Scripts/player.gd" id="1_5wxv7"]
-[ext_resource type="PackedScene" path="res://Scenes/Interaction_Component/interacting_component.tscn" id="3_y5hcb"]
+[ext_resource type="Script" uid="uid://cawyjv4yy5m4l" path="res://Scripts/player.gd" id="1_5wxv7"]
+[ext_resource type="PackedScene" uid="uid://b3w7fsxs7nyxj" path="res://Scenes/Interaction_Component/interacting_component.tscn" id="3_y5hcb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(10, 6)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=1436698677]
 script = ExtResource("1_5wxv7")
+acceleration = 1150.0
+deceleration = 3790.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1678345670]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_feet")
 
-[node name="InteractingComponent" parent="." instance=ExtResource("3_y5hcb")]
+[node name="InteractingComponent" parent="." unique_id=467366743 instance=ExtResource("3_y5hcb")]
