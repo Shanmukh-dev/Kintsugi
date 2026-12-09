@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cawyjv4yy5m4l" path="res://Scripts/player.gd" id="1_5wxv7"]
 [ext_resource type="Texture2D" uid="uid://b3g1filfnfxhn" path="res://icon.svg" id="2_y5hcb"]
+[ext_resource type="PackedScene" uid="uid://b3w7fsxs7nyxj" path="res://Scenes/Interaction_Component/interacting_component.tscn" id="3_y5hcb"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3owqy"]
 radius = 28.442924
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1439445838]
 script = ExtResource("1_5wxv7")
-max_speed = 555.0
-acceleration = 2120.0
-deceleration = 4050.0
+max_speed = 250.0
+acceleration = 10000.0
+deceleration = 5000.0
 move_left_action = &"Left"
 move_right_action = &"Right"
 move_up_action = &"Up"
@@ -22,3 +23,5 @@ texture = ExtResource("2_y5hcb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1230877826]
 shape = SubResource("CircleShape2D_3owqy")
+
+[node name="InteractingComponent" parent="." unique_id=848469356 instance=ExtResource("3_y5hcb")]

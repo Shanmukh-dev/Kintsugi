@@ -53,4 +53,4 @@ func _get_input_direction() -> Vector2:
 		move_up_action,
 		move_down_action
 	)
-	return direction.limit_length(1.0)
+	return direction

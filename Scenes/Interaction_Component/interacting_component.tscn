@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b3w7fsxs7nyxj"]
+
+[ext_resource type="Script" uid="uid://dkqd41blv1xik" path="res://Scenes/Interaction_Component/interacting_component.gd" id="1_mnik5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mnik5"]
+radius = 60.033325
+
+[sub_resource type="LabelSettings" id="LabelSettings_5cyj1"]
+
+[node name="InteractingComponent" type="Node2D" unique_id=848469356]
+script = ExtResource("1_mnik5")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=269050269]
+collision_layer = 0
+collision_mask = 2
+input_pickable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=374329339]
+shape = SubResource("CircleShape2D_mnik5")
+
+[node name="InteractLabel" type="Label" parent="." unique_id=1345319423]
+offset_left = -20.0
+offset_top = -52.0
+offset_right = 102.0
+offset_bottom = -29.0
+scale = Vector2(0.3417088, 0.3417088)
+text = "Click to interact"
+label_settings = SubResource("LabelSettings_5cyj1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
