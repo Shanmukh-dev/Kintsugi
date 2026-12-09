@@ -1,38 +1,59 @@
 class_name Player
 extends CharacterBody2D
-## Top-down 8-directional player controller with configurable speed,
-## acceleration, deceleration, and normalized diagonal movement.
+## Tetsuo. Top-down 8-directional movement, a tray of plates, and a short bow.
+## Drawn as a grey box until real sprites exist (see _draw).
 
 @export_group("Movement")
-## Maximum movement speed in pixels per second.
+## Maximum movement speed in pixels per second (the game runs at 640x360).
 @export_range(0.0, 2000.0, 5.0, "or_greater", "suffix:px/s")
-var max_speed: float = 300.0
+var max_speed: float = 110.0
 ## Rate at which the player reaches max_speed (pixels per second^2).
 @export_range(0.0, 10000.0, 10.0, "or_greater", "suffix:px/s²")
-var acceleration: float = 2000.0
+var acceleration: float = 900.0
 ## Rate at which the player slows to a stop when no input is held (pixels per second^2).
 @export_range(0.0, 10000.0, 10.0, "or_greater", "suffix:px/s²")
-var deceleration: float = 2400.0
+var deceleration: float = 1400.0
 
 @export_group("Input Actions")
 ## Action names from Project Settings -> Input Map.
-## Defaults to Godot's built-in UI actions so movement works out of the box.
-@export var move_left_action: StringName = &"ui_left"
-@export var move_right_action: StringName = &"ui_right"
-@export var move_up_action: StringName = &"ui_up"
-@export var move_down_action: StringName = &"ui_down"
+@export var move_left_action: StringName = &"Left"
+@export var move_right_action: StringName = &"Right"
+@export var move_up_action: StringName = &"Up"
+@export var move_down_action: StringName = &"Down"
+
+@export_group("Tray")
+## How many items Tetsuo can carry. 2 in Chapter 1, up to 4 later.
+@export_range(1, 6) var tray_capacity: int = 2
+
+const BOW_TIME: float = 0.35
+const DIRTY_COLOR: Color = Color(0.45, 0.35, 0.25)
 
 ## Last non-zero normalized movement direction (useful for facing/animations).
 var facing_direction: Vector2 = Vector2.DOWN
+## Items on the tray: {"kind": &"dish" or &"dirty", "dish": DishData or null, "table_id": int}.
+var tray: Array[Dictionary] = []
+## True while an interaction is running (taking an order, pouring). Blocks movement.
+var is_busy: bool = false
+
+var _bow_time_left: float = 0.0
 
 
 func _ready() -> void:
 	# Floating mode treats all walls uniformly instead of applying platformer floor/ceiling logic.
 	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	add_to_group("player")
+	Events.customer_left.connect(_on_customer_left)
 
 
 func _physics_process(delta: float) -> void:
-	var input_direction := _get_input_direction()
+	if _bow_time_left > 0.0:
+		_bow_time_left -= delta
+		if _bow_time_left <= 0.0:
+			queue_redraw()
+
+	var input_direction := Vector2.ZERO
+	if not is_busy and not is_bowing():
+		input_direction = _get_input_direction()
 
 	if input_direction != Vector2.ZERO:
 		facing_direction = input_direction.normalized()
@@ -45,12 +66,101 @@ func _physics_process(delta: float) -> void:
 
 
 func _get_input_direction() -> Vector2:
-	# Input.get_vector() automatically normalizes diagonal inputs (length > 1.0)
-	# while preserving analog stick deadzones and partial tilt magnitudes.
-	var direction := Input.get_vector(
-		move_left_action,
-		move_right_action,
-		move_up_action,
-		move_down_action
-	)
-	return direction
+	# Input.get_vector() normalizes diagonals and keeps analog stick tilt.
+	return Input.get_vector(move_left_action, move_right_action, move_up_action, move_down_action)
+
+
+# --- Bow -------------------------------------------------------------------
+
+func play_bow() -> void:
+	_bow_time_left = BOW_TIME
+	queue_redraw()
+
+
+func is_bowing() -> bool:
+	return _bow_time_left > 0.0
+
+
+# --- Tray ------------------------------------------------------------------
+
+func free_slots() -> int:
+	return tray_capacity - tray.size()
+
+
+func has_free_slot() -> bool:
+	return free_slots() > 0
+
+
+func add_dish(dish: DishData, table_id: int) -> bool:
+	if not has_free_slot():
+		return false
+	tray.append({"kind": &"dish", "dish": dish, "table_id": table_id})
+	queue_redraw()
+	return true
+
+
+func add_dirty() -> bool:
+	if not has_free_slot():
+		return false
+	tray.append({"kind": &"dirty", "dish": null, "table_id": 0})
+	queue_redraw()
+	return true
+
+
+func has_dish_for_table(table_id: int) -> bool:
+	for item in tray:
+		if item.kind == &"dish" and item.table_id == table_id:
+			return true
+	return false
+
+
+## Removes and returns the first dish for this table, or null.
+func take_dish_for_table(table_id: int) -> DishData:
+	for i in tray.size():
+		if tray[i].kind == &"dish" and tray[i].table_id == table_id:
+			var dish: DishData = tray[i].dish
+			tray.remove_at(i)
+			queue_redraw()
+			return dish
+	return null
+
+
+func has_dirty() -> bool:
+	for item in tray:
+		if item.kind == &"dirty":
+			return true
+	return false
+
+
+## Drops every dirty item. Returns how many were dropped.
+func remove_all_dirty() -> int:
+	var before := tray.size()
+	tray = tray.filter(func(item: Dictionary) -> bool: return item.kind != &"dirty")
+	queue_redraw()
+	return before - tray.size()
+
+
+func _on_customer_left(table_id: int, happy: bool, _reason: StringName) -> void:
+	# Food for a customer who walked out is wasted: it becomes dirty dishes.
+	if happy:
+		return
+	for item in tray:
+		if item.kind == &"dish" and item.table_id == table_id:
+			item.kind = &"dirty"
+			item.dish = null
+	queue_redraw()
+
+
+# --- Grey-box drawing (replace with an AnimatedSprite2D when art arrives) ---
+
+func _draw() -> void:
+	var squash := 0.75 if is_bowing() else 1.0
+	var height := 20.0 * squash
+	draw_rect(Rect2(-6, -height, 12, height), Color(0.3, 0.34, 0.42))
+	draw_circle(Vector2(0, -height - 4), 4.0, Color(0.93, 0.78, 0.65))
+	for i in tray.size():
+		var item: Dictionary = tray[i]
+		var color: Color = DIRTY_COLOR if item.kind == &"dirty" else item.dish.color
+		var slot := Rect2(-tray_capacity * 3.5 + i * 7.0, -height - 16, 6, 4)
+		draw_rect(slot, color)
+		draw_rect(slot, Color.BLACK, false, 1.0)
