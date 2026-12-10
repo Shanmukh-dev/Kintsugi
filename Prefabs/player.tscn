@@ -8,8 +8,7 @@ size = Vector2(10, 6)
 
 [node name="Player" type="CharacterBody2D" unique_id=1436698677]
 script = ExtResource("1_5wxv7")
-acceleration = 1150.0
-deceleration = 3790.0
+deceleration = 2100.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1678345670]
 position = Vector2(0, -3)
