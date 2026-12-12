@@ -1,23 +1,28 @@
 [gd_scene format=3 uid="uid://dd8kbawjjplgw"]
 
-[ext_resource type="Texture2D" uid="uid://b3g1filfnfxhn" path="res://icon.svg" id="1_ob4gh"]
-[ext_resource type="Script" uid="uid://ba2elwlc2yxlp" path="res://Scripts/table.gd" id="1_qpky7"]
-[ext_resource type="PackedScene" uid="uid://bg8rtr3pojqhu" path="res://Scenes/Interaction_Component/interactable.tscn" id="2_qpky7"]
+[ext_resource type="Script" path="res://Scripts/table.gd" id="1_qpky7"]
+[ext_resource type="PackedScene" path="res://Scenes/Interaction_Component/interactable.tscn" id="2_qpky7"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_8upip"]
-size = Vector2(220, 98)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(44, 18)
 
-[node name="Table" type="Node2D" unique_id=1033374264]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reach"]
+size = Vector2(64, 46)
+
+[node name="Table" type="Node2D"]
 script = ExtResource("1_qpky7")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=604378776]
-scale = Vector2(0.7268463, 0.7268463)
-texture = ExtResource("1_ob4gh")
-region_enabled = true
-region_rect = Rect2(-67.83, 0, 264, 128)
-region_filter_clip_enabled = true
+[node name="Body" type="StaticBody2D" parent="."]
 
-[node name="Interactable" parent="." unique_id=99364686 instance=ExtResource("2_qpky7")]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_body")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable" unique_id=380046621]
-shape = SubResource("RectangleShape2D_8upip")
+[node name="Interactable" parent="." instance=ExtResource("2_qpky7")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_reach")
+
+[node name="Seat" type="Marker2D" parent="."]
+position = Vector2(0, -14)

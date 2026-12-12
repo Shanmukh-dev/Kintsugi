@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="MoneyLabel" type="Label" parent="."]
+offset_left = 6.0
+offset_top = 4.0
+offset_right = 300.0
+offset_bottom = 16.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+text = "¥0"
+
+[node name="OrdersLabel" type="Label" parent="."]
+offset_left = 540.0
+offset_top = 4.0
+offset_right = 636.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+
+[node name="ControlsLabel" type="Label" parent="."]
+offset_left = 6.0
+offset_top = 346.0
+offset_right = 400.0
+offset_bottom = 358.0
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+text = "WASD move   E or click interact   Q bow"

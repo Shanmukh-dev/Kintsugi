@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddp1eq60g5je2"
-path="res://.godot/imported/WhatsApp Image 2026-12-09 at 7.17.36 PM.jpeg-8185eee8f3c26c62e64f21ced97abf49.ctex"
+uid="uid://dots6th1v8pr2"
+path="res://.godot/imported/floor_03.png-0df6a4d629f2f8324c850d2b4876d78e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Prefabs/Flor  tiles/WhatsApp Image 2026-12-09 at 7.17.36 PM.jpeg"
-dest_files=["res://.godot/imported/WhatsApp Image 2026-12-09 at 7.17.36 PM.jpeg-8185eee8f3c26c62e64f21ced97abf49.ctex"]
+source_file="res://Assets/Tiles/floor_03.png"
+dest_files=["res://.godot/imported/floor_03.png-0df6a4d629f2f8324c850d2b4876d78e.ctex"]
 
 [params]
 

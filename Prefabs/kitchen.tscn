@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/kitchen.gd" id="1_kit"]
+[ext_resource type="PackedScene" path="res://Scenes/Interaction_Component/interactable.tscn" id="2_inter"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_counter"]
+size = Vector2(180, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pass"]
+size = Vector2(90, 26)
+
+[node name="Kitchen" type="Node2D"]
+script = ExtResource("1_kit")
+
+[node name="Body" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+shape = SubResource("RectangleShape2D_counter")
+
+[node name="Pass" type="Node2D" parent="."]
+position = Vector2(0, 24)
+
+[node name="Interactable" parent="Pass" instance=ExtResource("2_inter")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pass/Interactable"]
+shape = SubResource("RectangleShape2D_pass")

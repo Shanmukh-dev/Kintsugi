@@ -16,7 +16,8 @@ The game is built with Godot 4.7 and targets Windows and web platforms.
 2. Open the main scene or press <kbd>F6</kbd> to run the current scene.
 3. Press <kbd>F5</kbd> to run the full project.
 
-The current main scene is `Scenes/mian.tscn`.
+The current main scene is `Scenes/main.tscn` (Chapter 1 grey box, 2 tables).
+`Scenes/greybox_4_tables.tscn` is a busier 4-table test room: open it and press <kbd>F6</kbd>.
 
 ## Controls
 
@@ -26,18 +27,48 @@ The current main scene is `Scenes/mian.tscn`.
 | Move right | <kbd>D</kbd> or <kbd>Right Arrow</kbd> |
 | Move up | <kbd>W</kbd> or <kbd>Up Arrow</kbd> |
 | Move down | <kbd>S</kbd> or <kbd>Down Arrow</kbd> |
+| Interact (take order, pick up, serve, clear, pour, drop dishes) | <kbd>E</kbd> or left-click the object |
+| Bow (gives a waiting customer back 30% patience, once per mood) | <kbd>Q</kbd> |
+
+## How to play the grey box
+
+1. A customer walks in and sits. The ring above them is their patience; `!` means they want to order.
+2. Walk up and press <kbd>E</kbd> to take the order. Food goes to the kitchen; iced tea goes to the tea station, where you pour it yourself.
+3. Cooked plates appear on the counter in front of the kitchen with their table number. Pick them up (you carry 2).
+4. Serve the plate at its table. The customer eats, pays (more tip if they were happier) and leaves dirty dishes.
+5. Clear the table and drop the dishes in the wash tub.
+6. If a ring runs out, the customer walks out without paying. Food you were carrying for them turns into dirty dishes.
+
+## Automated test
+
+Plays the whole loop by pressing the real keys and checks 27 things:
+
+```bash
+godot --headless --path . res://tools/test_runner.tscn
+```
+
+It ends with `ALL PASSED` (exit code 0) or lists what failed.
+
+## Balancing without code
+
+- Dishes: `Data/dishes/*.tres` (price, cook time, colour, drink or food).
+- Customer types: `Data/customers/*.tres` (patience, pay, eating time).
+- Timers and tips: constants at the top of `Scripts/customer.gd`.
+- Spawn rate: the `CustomerSpawner` node in each level (temporary until the day director in layer 5).
 
 ## Project Structure
 
 ```text
 Kintsugi/
 ├── .godot/                 # Local Godot editor/cache files; ignored by Git
-├── Assets/                 # Planned shared game assets
+├── Assets/Tiles/           # Floor tiles (PNG)
+├── Data/                   # Dish and customer .tres files (balancing)
 ├── Audio/                  # Planned music and sound effects
 ├── Prefabs/                # Reusable scene prefabs
 ├── Scenes/                 # Main and gameplay scenes
 ├── Scripts/                # GDScript source files
 ├── Shaders/                # Planned shader resources
+├── tools/                  # Automated test and screenshot helpers
 ├── AGENTS.md
 ├── README.md
 ├── icon.svg
@@ -103,7 +134,9 @@ func _update_waiting_state() -> void:
 
 ## Art and Asset Specification
 
-Pixel-art dimensions, sprite sizes, texture sizes, base resolution, collision scales, animation frame sizes, and export settings have not been decided yet.
+Base resolution is 640 x 360, scaled by whole numbers (2x window by default, 3x on 1080p). Tiles are 32 x 32 px, characters 32 x 48 px. Always save pixel art as PNG, never JPEG.
+
+The rest (animation frame sizes, export settings) is not decided yet.
 
 Until these decisions are finalized:
 
