@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="DayData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/data/day_data.gd" id="s_day"]
+[ext_resource type="Script" path="res://Scripts/data/dish_data.gd" id="s_dish"]
+[ext_resource type="Script" path="res://Scripts/data/customer_type.gd" id="s_type"]
+[ext_resource type="Script" path="res://Scripts/data/regular_data.gd" id="s_reg"]
+[ext_resource type="Script" path="res://Scripts/data/scripted_visit.gd" id="s_visit"]
+[ext_resource type="PackedScene" path="res://Scenes/levels/truck_2_tables.tscn" id="level"]
+[ext_resource type="Resource" path="res://Data/dishes/curry.tres" id="d_curry"]
+[ext_resource type="Resource" path="res://Data/dishes/onigiri.tres" id="d_onigiri"]
+[ext_resource type="Resource" path="res://Data/dishes/miso_soup.tres" id="d_miso_soup"]
+[ext_resource type="Resource" path="res://Data/dishes/barley_tea.tres" id="d_barley_tea"]
+[ext_resource type="Resource" path="res://Data/customers/student.tres" id="t_student"]
+[ext_resource type="Resource" path="res://Data/customers/salaryman.tres" id="t_salaryman"]
+[ext_resource type="Resource" path="res://Data/customers/neighbour.tres" id="t_neighbour"]
+[ext_resource type="Resource" path="res://Data/regulars/endo.tres" id="r_endo"]
+[ext_resource type="Resource" path="res://Data/regulars/goro.tres" id="r_goro"]
+[ext_resource type="Resource" path="res://Data/regulars/shige.tres" id="r_shige"]
+[ext_resource type="Resource" path="res://Data/regulars/yumi.tres" id="r_yumi"]
+
+[sub_resource type="Curve" id="Curve_arrivals"]
+max_value = 10.0
+_data = [Vector2(0.0, 1.0), 0.0, 0.0, 0, 0, Vector2(0.3, 4.0), 0.0, 0.0, 0, 0, Vector2(0.5, 1.5), 0.0, 0.0, 0, 0, Vector2(0.8, 3.5), 0.0, 0.0, 0, 0, Vector2(1.0, 1.0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Resource" id="Visit_0"]
+script = ExtResource("s_visit")
+at_fraction = 0.55
+regular = ExtResource("r_shige")
+table_id = 0
+bark = "Hm. Not bad, Tetsu. Not bad at all."
+
+[resource]
+script = ExtResource("s_day")
+id = &"ch1_day2"
+title = "Chapter 1 · Day 2"
+level_scene = ExtResource("level")
+duration = 200
+arrivals = SubResource("Curve_arrivals")
+menu = Array[ExtResource("s_dish")]([ExtResource("d_curry"), ExtResource("d_onigiri"), ExtResource("d_miso_soup"), ExtResource("d_barley_tea")])
+customer_types = Array[ExtResource("s_type")]([ExtResource("t_student"), ExtResource("t_salaryman"), ExtResource("t_neighbour")])
+regulars = Array[ExtResource("s_reg")]([ExtResource("r_goro"), ExtResource("r_endo"), ExtResource("r_yumi")])
+regular_chance = 0.3
+scripted = Array[ExtResource("s_visit")]([SubResource("Visit_0")])
+patience_mult = 1.0
+timers_enabled = true
+wait_for_scripted = false
+max_kids = 0
+kid_chance_per_second = 0.03
+tray_capacity = 2
+intro_dialogue = "ch1_day2_intro"
+outro_dialogue = "ch1_day2_outro"

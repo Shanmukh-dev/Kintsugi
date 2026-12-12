@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="StoryFlow" format=3]
+
+[ext_resource type="Script" path="res://Scripts/data/story_flow.gd" id="s_flow"]
+[ext_resource type="Script" path="res://Scripts/data/story_step.gd" id="s_step"]
+[ext_resource type="Resource" path="res://Data/chapters/ch1.tres" id="c_ch1"]
+[ext_resource type="Resource" path="res://Data/chapters/ch2.tres" id="c_ch2"]
+[ext_resource type="Resource" path="res://Data/chapters/last.tres" id="c_last"]
+
+[sub_resource type="Resource" id="Step_0"]
+script = ExtResource("s_step")
+type = 0
+dialogue_id = "prologue_lobby"
+
+[sub_resource type="Resource" id="Step_1"]
+script = ExtResource("s_step")
+type = 0
+dialogue_id = "prologue_izakaya"
+
+[sub_resource type="Resource" id="Step_2"]
+script = ExtResource("s_step")
+type = 0
+dialogue_id = "prologue_street"
+
+[sub_resource type="Resource" id="Step_3"]
+script = ExtResource("s_step")
+type = 1
+chapter = ExtResource("c_ch1")
+
+[sub_resource type="Resource" id="Step_4"]
+script = ExtResource("s_step")
+type = 0
+dialogue_id = "draft_1"
+
+[sub_resource type="Resource" id="Step_5"]
+script = ExtResource("s_step")
+type = 1
+chapter = ExtResource("c_ch2")
+
+[sub_resource type="Resource" id="Step_6"]
+script = ExtResource("s_step")
+type = 0
+dialogue_id = "draft_2"
+
+[sub_resource type="Resource" id="Step_7"]
+script = ExtResource("s_step")
+type = 0
+dialogue_id = "montage"
+
+[sub_resource type="Resource" id="Step_8"]
+script = ExtResource("s_step")
+type = 1
+chapter = ExtResource("c_last")
+
+[sub_resource type="Resource" id="Step_9"]
+script = ExtResource("s_step")
+type = 0
+dialogue_id = "epilogue"
+
+[sub_resource type="Resource" id="Step_10"]
+script = ExtResource("s_step")
+type = 2
+
+[resource]
+script = ExtResource("s_flow")
+steps = Array[ExtResource("s_step")]([SubResource("Step_0"), SubResource("Step_1"), SubResource("Step_2"), SubResource("Step_3"), SubResource("Step_4"), SubResource("Step_5"), SubResource("Step_6"), SubResource("Step_7"), SubResource("Step_8"), SubResource("Step_9"), SubResource("Step_10")])

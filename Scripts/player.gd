@@ -34,6 +34,8 @@ var facing_direction: Vector2 = Vector2.DOWN
 var tray: Array[Dictionary] = []
 ## True while an interaction is running (taking an order, pouring). Blocks movement.
 var is_busy: bool = false
+## Multiplies max_speed. Puddles lower it while Tetsuo stands in them.
+var speed_multiplier: float = 1.0
 
 var _bow_time_left: float = 0.0
 
@@ -57,7 +59,7 @@ func _physics_process(delta: float) -> void:
 
 	if input_direction != Vector2.ZERO:
 		facing_direction = input_direction.normalized()
-		var target_velocity := input_direction * max_speed
+		var target_velocity := input_direction * max_speed * speed_multiplier
 		# Redirect or brake existing momentum when turning/reversing so movement never feels icy.
 		var forward_speed := velocity.dot(facing_direction)
 		if forward_speed < 0.0:
@@ -144,6 +146,28 @@ func remove_all_dirty() -> int:
 	tray = tray.filter(func(item: Dictionary) -> bool: return item.kind != &"dirty")
 	queue_redraw()
 	return before - tray.size()
+
+
+## True if anything that can spill is on the tray (dishes, not dirty plates).
+func is_carrying_food() -> bool:
+	for item in tray:
+		if item.kind == &"dish":
+			return true
+	return false
+
+
+## Drops the most recently picked-up dish (a collision). Emits Events.spill.
+## The kitchen or drinks station makes it again. Returns false if nothing fell.
+func spill_top_dish() -> bool:
+	for i in range(tray.size() - 1, -1, -1):
+		if tray[i].kind == &"dish":
+			var item: Dictionary = tray[i]
+			tray.remove_at(i)
+			queue_redraw()
+			GameState.record_spill()
+			Events.spill.emit(item.table_id, item.dish, global_position)
+			return true
+	return false
 
 
 func _on_customer_left(table_id: int, happy: bool, _reason: StringName) -> void:

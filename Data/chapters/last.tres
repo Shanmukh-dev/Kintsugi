@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/data/chapter_data.gd" id="s_ch"]
+[ext_resource type="Script" path="res://Scripts/data/day_data.gd" id="s_day"]
+[ext_resource type="Resource" path="res://Data/days/last_day.tres" id="d_last_day"]
+
+[resource]
+script = ExtResource("s_ch")
+id = &"last"
+title = "The Last Day"
+days = Array[ExtResource("s_day")]([ExtResource("d_last_day")])
+jar_goal = 0

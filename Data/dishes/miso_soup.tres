@@ -1,12 +1,10 @@
-[gd_resource type="Resource" script_class="DishData" format=3]
+[gd_resource type="Resource" script_class="DishData" format=3 uid="uid://bu0np4c35bk72"]
 
-[ext_resource type="Script" path="res://Scripts/data/dish_data.gd" id="1_dish"]
+[ext_resource type="Script" uid="uid://chw62mhy8t6dc" path="res://Scripts/data/dish_data.gd" id="1_dish"]
 
 [resource]
 script = ExtResource("1_dish")
 id = &"miso_soup"
 display_name = "Miso soup"
 color = Color(0.62, 0.42, 0.25, 1)
-cook_time = 4.0
 price = 150
-is_drink = false

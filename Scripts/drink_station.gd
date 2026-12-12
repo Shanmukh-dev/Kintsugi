@@ -16,6 +16,10 @@ var _pour_progress: float = -1.0
 func _ready() -> void:
 	Events.order_taken.connect(_on_order_taken)
 	Events.customer_left.connect(_on_customer_left)
+	Events.spill.connect(func(table_id: int, dish: DishData, _at: Vector2) -> void:
+		if dish.is_drink:
+			pending.push_front({"table_id": table_id, "dish": dish})
+			queue_redraw())
 	interactable.interact = _on_pour
 	interactable.can_use = func(player: Player) -> bool:
 		return not pending.is_empty() and player.has_free_slot()

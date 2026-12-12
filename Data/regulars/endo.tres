@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RegularData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/data/regular_data.gd" id="1_reg"]
+[ext_resource type="Resource" path="res://Data/dishes/onigiri.tres" id="2_usual"]
+
+[resource]
+script = ExtResource("1_reg")
+usual = ExtResource("2_usual")
+lines = PackedStringArray("Sorry, sorry, I'm late again.", "My boss will kill me.")
+remembered_line = "You remembered? ...Thanks."
+id = &"endo"
+display_name = "Endo"
+color = Color(0.3, 0.3, 0.45, 1)
+patience_mult = 0.6
+pay_mult = 1.2
+eat_time = 3.0

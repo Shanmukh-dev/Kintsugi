@@ -1,0 +1,43 @@
+=== ch1_day1_intro
+@bg truck_morning
+Summer, 2000. A quiet shopping street.
+Haru: Two tables. Curry, onigiri, miso soup, barley tea. That's everything.
+Haru: When someone sits down, go and take their order. Press E.
+Haru: Food comes out on the counter with the table number. Pick it up and bring it over.
+Haru: I pour nothing. Tea is your job, at the tea station.
+Haru: If people wait too long, they leave. If you're busy, bow to them. Press Q. People forgive a lot for a bow.
+Tetsuo: I remember.
+
+=== ch1_day2_intro
+@bg truck_morning
+Haru: Yesterday the man from the construction site asked who the new waiter was.
+Haru: He said, "Finally, someone who doesn't make me wait."
+Tetsuo: Goro. Extra rice.
+Haru: ...How do you know his name already?
+Tetsuo: It's the job.
+Haru: Some people come back. Learn what they like. When you know a regular's usual, press R and I'll start it before they even ask.
+
+=== ch1_day2_outro
+@bg truck_evening
+Haru: Your friend from the noodle shop said the curry had too much salt.
+Tetsuo: He says that about everything.
+Haru: He also said you looked... younger. That's a strange thing to say about a man.
+Tetsuo: Shige was always strange.
+Haru: Same time tomorrow?
+Tetsuo: Same time tomorrow.
+
+=== draft_1
+@bg tetsuo_room_night
+That night, Tetsuo opens his phone. He types a message to his daughter, Michiko.
+Tetsuo: Michiko. It's your father.
+? draft_1
+- I lost my job last year. I didn't know how to tell you. = honest
+- I've started working again. At a lunch truck. I'm good at it. = proud
+- I'm sorry I wasn't there. For any of it. = sorry
+Tetsuo: The girl who runs it puts carrots in the curry. You used to pick out every single one.
+He reads it three times. He saves it as a draft. He closes the phone.
+
+=== extra_day_intro
+@bg truck_morning
+Haru: We're a little short for the week. Let's open on Sunday too.
+Haru: Don't look like that. Dad had bad weeks too. We'll make it up.

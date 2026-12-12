@@ -1,0 +1,41 @@
+=== ch2_day1_intro
+@bg truck_winter
+December, 2000. The street is strung with winter lights.
+Haru: Four tables now, and the heaters. Dad never had four tables.
+Haru: Families come in the evenings. Watch the little ones, they run everywhere.
+Haru: If something spills, mop it up. Press E on the puddle. ...You're very fast at mopping.
+Tetsuo: I've had practice.
+Haru: And you can carry three now. I bought a bigger tray.
+
+=== ch2_day2_intro
+@bg truck_winter
+Haru is quiet this morning. She cooks without singing.
+Tetsuo: Haru?
+Haru: It's a year today. Since Dad.
+Haru: Do you think he'd mind? That I let a stranger run his tables?
+? comfort_haru
+- He'd be proud of you. = proud
+- I'm not a stranger anymore. = family
+- I lost someone too. It doesn't get smaller. You get bigger. = loss
+[if comfort_haru=proud] Haru: ...You didn't know him. But thank you.
+[if comfort_haru=family] Haru: No. You're not.
+[if comfort_haru=loss] Haru: ...Who did you lose?
+[if comfort_haru=loss] Tetsuo: My wife. And then, slowly, my daughter.
+Haru: Let's open. He hated opening late.
+
+=== ch2_day2_outro
+@bg truck_evening
+Mrs. Sato stayed until closing again. She says this is the warmest place on the street.
+Haru: Tetsuo. The landlord on the corner is renting out the old coffee shop. It's small. Five tables.
+Haru: I've been saving. With what we made this winter... I think we could.
+Tetsuo: Then we should.
+
+=== draft_2
+@bg tetsuo_room_night
+Another message. Another draft.
+Tetsuo: Michiko. We might open a real shop. A café.
+? draft_2
+- Would you come and see it one day? = invite
+- I wish your mother could see it. = mother
+- I think I'm becoming someone you could be proud of. = proud
+He saves it as a draft, next to the first one.

@@ -20,6 +20,10 @@ var get_prompt: Callable = Callable()
 var bow: Callable = Callable()
 ## Optional. (player) -> bool. Would a bow do anything right now?
 var can_bow: Callable = Callable()
+## Optional. (player) -> void. Called on Remember (R): send a regular's usual order.
+var remember: Callable = Callable()
+## Optional. (player) -> bool. Would Remember do anything right now?
+var can_remember: Callable = Callable()
 
 
 func is_usable_by(player: Player) -> bool:
@@ -42,6 +46,10 @@ func is_bowable_by(player: Player) -> bool:
 	if can_bow.is_valid():
 		return can_bow.call(player)
 	return true
+
+
+func is_rememberable_by(player: Player) -> bool:
+	return remember.is_valid() and can_remember.is_valid() and can_remember.call(player)
 
 
 func _input_event(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:

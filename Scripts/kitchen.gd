@@ -23,6 +23,7 @@ var pass_plates: Array[Dictionary] = []
 func _ready() -> void:
 	Events.order_taken.connect(_on_order_taken)
 	Events.customer_left.connect(_on_customer_left)
+	Events.spill.connect(_on_spill)
 	pass_interactable.interact = _on_pick_up
 	pass_interactable.can_use = func(player: Player) -> bool:
 		return not pass_plates.is_empty() and player.has_free_slot()
@@ -51,6 +52,12 @@ func _process(delta: float) -> void:
 func _on_order_taken(table_id: int, dish: DishData) -> void:
 	if not dish.is_drink:
 		queue.append({"table_id": table_id, "dish": dish})
+
+
+func _on_spill(table_id: int, dish: DishData, _at: Vector2) -> void:
+	# A spilled plate is cooked again, at the front of the queue.
+	if not dish.is_drink:
+		queue.push_front({"table_id": table_id, "dish": dish})
 
 
 func _on_customer_left(table_id: int, happy: bool, _reason: StringName) -> void:

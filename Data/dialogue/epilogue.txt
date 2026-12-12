@@ -1,0 +1,14 @@
+=== epilogue
+@bg restaurant_evening
+Closing time. Tetsuo hangs up his apron. Kenta takes the tray.
+Haru: Dad's truck had two tables.
+Tetsuo: And now?
+Haru: Now it has you in every one of them.
+Tetsuo bows to her. She bows lower.
+@bg streetlamp_final
+He walks out and stands under the same streetlamp.
+The restaurant glows behind him. The tower is finished. The street is full of light.
+[if michiko_order=remembered] A small boy runs out of the restaurant and takes his hand. Michiko follows.
+[if michiko_order=remembered] Michiko: Come on, Dad. He wants to hear about the curry.
+[if michiko_order!=remembered] Michiko waits by the door with her son. She doesn't leave.
+Tetsuo: ...One life.

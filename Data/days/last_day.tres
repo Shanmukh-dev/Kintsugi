@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="DayData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/data/day_data.gd" id="s_day"]
+[ext_resource type="Script" path="res://Scripts/data/dish_data.gd" id="s_dish"]
+[ext_resource type="Script" path="res://Scripts/data/customer_type.gd" id="s_type"]
+[ext_resource type="Script" path="res://Scripts/data/regular_data.gd" id="s_reg"]
+[ext_resource type="Script" path="res://Scripts/data/scripted_visit.gd" id="s_visit"]
+[ext_resource type="PackedScene" path="res://Scenes/levels/cafe_4_tables.tscn" id="level"]
+[ext_resource type="Resource" path="res://Data/dishes/curry.tres" id="d_curry"]
+[ext_resource type="Resource" path="res://Data/dishes/onigiri.tres" id="d_onigiri"]
+[ext_resource type="Resource" path="res://Data/dishes/miso_soup.tres" id="d_miso_soup"]
+[ext_resource type="Resource" path="res://Data/dishes/barley_tea.tres" id="d_barley_tea"]
+[ext_resource type="Resource" path="res://Data/dishes/oden.tres" id="d_oden"]
+[ext_resource type="Resource" path="res://Data/dishes/green_tea.tres" id="d_green_tea"]
+[ext_resource type="Resource" path="res://Data/regulars/endo.tres" id="r_endo"]
+[ext_resource type="Resource" path="res://Data/regulars/goro.tres" id="r_goro"]
+[ext_resource type="Resource" path="res://Data/regulars/michiko.tres" id="r_michiko"]
+[ext_resource type="Resource" path="res://Data/regulars/shige.tres" id="r_shige"]
+[ext_resource type="Resource" path="res://Data/regulars/yumi.tres" id="r_yumi"]
+
+[sub_resource type="Resource" id="Visit_0"]
+script = ExtResource("s_visit")
+at_fraction = 0.02
+regular = ExtResource("r_goro")
+table_id = 1
+bark = "Forty years of steel, and your curry is still the best thing in this city."
+
+[sub_resource type="Resource" id="Visit_1"]
+script = ExtResource("s_visit")
+at_fraction = 0.12
+regular = ExtResource("r_endo")
+table_id = 2
+bark = "I'm taking my son to the sea tomorrow. Because of you."
+
+[sub_resource type="Resource" id="Visit_2"]
+script = ExtResource("s_visit")
+at_fraction = 0.25
+regular = ExtResource("r_yumi")
+table_id = 3
+bark = "We named him Tetsu. Don't laugh!"
+
+[sub_resource type="Resource" id="Visit_3"]
+script = ExtResource("s_visit")
+at_fraction = 0.4
+regular = ExtResource("r_shige")
+table_id = 4
+bark = "Look at you. Look at all this."
+
+[sub_resource type="Resource" id="Visit_4"]
+script = ExtResource("s_visit")
+at_fraction = 0.6
+regular = ExtResource("r_michiko")
+table_id = 1
+order_dialogue = "last_day_michiko_order"
+
+[resource]
+script = ExtResource("s_day")
+id = &"last_day"
+title = "The Last Day"
+level_scene = ExtResource("level")
+duration = 150
+
+menu = Array[ExtResource("s_dish")]([ExtResource("d_curry"), ExtResource("d_onigiri"), ExtResource("d_miso_soup"), ExtResource("d_barley_tea"), ExtResource("d_oden"), ExtResource("d_green_tea")])
+customer_types = Array[ExtResource("s_type")]([])
+regulars = Array[ExtResource("s_reg")]([])
+regular_chance = 0.0
+scripted = Array[ExtResource("s_visit")]([SubResource("Visit_0"), SubResource("Visit_1"), SubResource("Visit_2"), SubResource("Visit_3"), SubResource("Visit_4")])
+patience_mult = 1.0
+timers_enabled = false
+wait_for_scripted = true
+max_kids = 0
+kid_chance_per_second = 0.03
+tray_capacity = 3
+intro_dialogue = "last_day_intro"
+outro_dialogue = ""

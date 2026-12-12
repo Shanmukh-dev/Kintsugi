@@ -25,6 +25,11 @@ func _ready() -> void:
 	interactable.get_prompt = _get_prompt
 	interactable.bow = _on_bow
 	interactable.can_bow = _can_bow
+	interactable.remember = func(player: Player) -> void:
+		if customer:
+			customer.remember(player)
+	interactable.can_remember = func(player: Player) -> bool:
+		return customer != null and customer.can_be_remembered(player)
 	queue_redraw()
 
 
