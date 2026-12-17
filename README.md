@@ -16,8 +16,12 @@ The game is built with Godot 4.7 and targets Windows and web platforms.
 2. Open the main scene or press <kbd>F6</kbd> to run the current scene.
 3. Press <kbd>F5</kbd> to run the full project.
 
-The current main scene is `Scenes/main.tscn` (Chapter 1 grey box, 2 tables).
-`Scenes/greybox_4_tables.tscn` is a busier 4-table test room: open it and press <kbd>F6</kbd>.
+<kbd>F5</kbd> starts at the title screen and plays the whole game in order.
+To test one room quickly, open `Scenes/levels/truck_2_tables.tscn` or
+`Scenes/levels/cafe_4_tables.tscn` and press <kbd>F6</kbd>: it plays a full day,
+shows the ledger, then starts the day again.
+
+Art, UI and sound plug in without touching game logic: see **INTEGRATION.md**.
 
 ## Controls
 
@@ -29,6 +33,8 @@ The current main scene is `Scenes/main.tscn` (Chapter 1 grey box, 2 tables).
 | Move down | <kbd>S</kbd> or <kbd>Down Arrow</kbd> |
 | Interact (take order, pick up, serve, clear, pour, drop dishes) | <kbd>E</kbd> or left-click the object |
 | Bow (gives a waiting customer back 30% patience, once per mood) | <kbd>Q</kbd> |
+| Remember a regular's usual order (after 2 happy visits) | <kbd>R</kbd> |
+| Continue dialogue / choose / confirm menus | <kbd>E</kbd>, <kbd>Space</kbd>, <kbd>Enter</kbd> or click; <kbd>W</kbd>/<kbd>S</kbd> to move between choices |
 
 ## How to play the grey box
 
@@ -39,22 +45,29 @@ The current main scene is `Scenes/main.tscn` (Chapter 1 grey box, 2 tables).
 5. Clear the table and drop the dishes in the wash tub.
 6. If a ring runs out, the customer walks out without paying. Food you were carrying for them turns into dirty dishes.
 
-## Automated test
+## Automated tests
 
-Plays the whole loop by pressing the real keys and checks 27 things:
+110 checks: the serving loop (pressing the real keys), dialogue, saving, Haru's tips,
+a full sped-up day, story mode, Remember, spills and the mop, Michiko's in-level
+dialogue, and a full play-through from New Game to the ending card.
 
 ```bash
-godot --headless --path . res://tools/test_runner.tscn
+godot --headless --path . res://tools/test_runner.tscn             # everything, about 3 minutes
+godot --headless --path . res://tools/test_runner.tscn -- systems  # only one file: loop, systems or flow
 ```
 
-It ends with `ALL PASSED` (exit code 0) or lists what failed.
+It ends with `ALL PASSED` (exit code 0) or lists what failed. Run it before every push.
 
 ## Balancing without code
 
 - Dishes: `Data/dishes/*.tres` (price, cook time, colour, drink or food).
 - Customer types: `Data/customers/*.tres` (patience, pay, eating time).
 - Timers and tips: constants at the top of `Scripts/customer.gd`.
-- Spawn rate: the `CustomerSpawner` node in each level (temporary until the day director in layer 5).
+- Days (length, rush curve, menu, regulars, kids, story visits): `Data/days/*.tres`.
+- Chapters (which days, savings-jar goal): `Data/chapters/*.tres`.
+- Regulars (usual order, what they say): `Data/regulars/*.tres`.
+- Story text: `Data/dialogue/*.txt` (format explained in `00_README_format.txt`).
+- The whole running order: `Data/story/flow.tres`.
 
 ## Project Structure
 

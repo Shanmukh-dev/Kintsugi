@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RegularData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/data/regular_data.gd" id="1_reg"]
+[ext_resource type="Resource" path="res://Data/dishes/barley_tea.tres" id="2_usual"]
+
+[resource]
+script = ExtResource("1_reg")
+usual = ExtResource("2_usual")
+lines = PackedStringArray("Is that boy here again?", "I'll just study a bit longer.")
+remembered_line = "Ah, you know my order!"
+id = &"yumi"
+display_name = "Yumi"
+color = Color(0.95, 0.6, 0.7, 1)
+patience_mult = 1.4
+pay_mult = 0.9
+eat_time = 8.0

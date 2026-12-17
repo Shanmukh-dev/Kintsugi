@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RegularData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/data/regular_data.gd" id="1_reg"]
+[ext_resource type="Resource" path="res://Data/dishes/green_tea.tres" id="2_usual"]
+
+[resource]
+script = ExtResource("1_reg")
+usual = ExtResource("2_usual")
+lines = PackedStringArray("My husband loved a place like this.", "Take your time, dear.")
+remembered_line = "Such a kind young man."
+id = &"mrs_sato"
+display_name = "Mrs. Sato"
+color = Color(0.6, 0.55, 0.7, 1)
+patience_mult = 1.6
+pay_mult = 1.0
+eat_time = 10.0

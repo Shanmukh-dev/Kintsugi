@@ -1,0 +1,18 @@
+=== last_day_intro
+@bg restaurant_morning
+Spring, 2010. Tetsuo is sixty years old. Today is his last day.
+Haru: No rushing today. Kenta has the floor. You just... say goodbye.
+Kenta: I'll take care of it, sensei. I promise.
+Haru: Everyone said they'd come.
+
+=== last_day_michiko_order
+Michiko: One curry rice, please.
+Tetsuo: ...Michiko.
+Michiko: I got your messages. All of them. At once.
+Michiko: "{draft_1_text}"
+Michiko: I read that one so many times.
+? michiko_order
+- One curry rice. = forgot
+- One curry rice. No carrots. = remembered
+[if michiko_order=remembered] Michiko: ...You remembered.
+[if michiko_order=forgot] Michiko: ...It's fine. I'll pick them out. Like always.

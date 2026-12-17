@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="RegularData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/data/regular_data.gd" id="1_reg"]
+[ext_resource type="Resource" path="res://Data/dishes/curry.tres" id="2_usual"]
+
+[resource]
+script = ExtResource("1_reg")
+usual = ExtResource("2_usual")
+lines = PackedStringArray("Hm. Too much salt. ...I'll come again.")
+remembered_line = "Don't get cocky, Tetsu."
+id = &"shige"
+display_name = "Shige"
+color = Color(0.4, 0.5, 0.4, 1)
+patience_mult = 1.5
+pay_mult = 1.0
+eat_time = 6.0

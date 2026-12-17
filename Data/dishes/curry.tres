@@ -1,6 +1,6 @@
-[gd_resource type="Resource" script_class="DishData" format=3]
+[gd_resource type="Resource" script_class="DishData" format=3 uid="uid://bebgrjm1gj5uo"]
 
-[ext_resource type="Script" path="res://Scripts/data/dish_data.gd" id="1_dish"]
+[ext_resource type="Script" uid="uid://chw62mhy8t6dc" path="res://Scripts/data/dish_data.gd" id="1_dish"]
 
 [resource]
 script = ExtResource("1_dish")
@@ -9,4 +9,3 @@ display_name = "Curry rice"
 color = Color(0.86, 0.58, 0.2, 1)
 cook_time = 6.0
 price = 600
-is_drink = false

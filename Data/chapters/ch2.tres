@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ChapterData" format=3]
+
+[ext_resource type="Script" path="res://Scripts/data/chapter_data.gd" id="s_ch"]
+[ext_resource type="Script" path="res://Scripts/data/day_data.gd" id="s_day"]
+[ext_resource type="Resource" path="res://Data/days/ch2_day1.tres" id="d_ch2_day1"]
+[ext_resource type="Resource" path="res://Data/days/ch2_day2.tres" id="d_ch2_day2"]
+
+[resource]
+script = ExtResource("s_ch")
+id = &"ch2"
+title = "Winter Lights"
+days = Array[ExtResource("s_day")]([ExtResource("d_ch2_day1"), ExtResource("d_ch2_day2")])
+jar_goal = 9000

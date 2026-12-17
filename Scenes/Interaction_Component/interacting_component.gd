@@ -28,6 +28,11 @@ func get_target() -> Interactable:
 	return _nearest(func(i: Interactable) -> bool: return i.is_usable_by(player))
 
 
+## The nearest interactable in reach where Remember (R) would work.
+func get_remember_target() -> Interactable:
+	return _nearest(func(i: Interactable) -> bool: return i.is_rememberable_by(player))
+
+
 ## The nearest interactable in reach where a bow would help.
 func get_bow_target() -> Interactable:
 	return _nearest(func(i: Interactable) -> bool: return i.is_bowable_by(player))
@@ -57,6 +62,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("Bow"):
 		get_viewport().set_input_as_handled()
 		try_bow()
+	elif event.is_action_pressed("Remember"):
+		var target := get_remember_target()
+		if target and can_interact:
+			get_viewport().set_input_as_handled()
+			target.remember.call(player)
 
 
 func try_bow() -> void:

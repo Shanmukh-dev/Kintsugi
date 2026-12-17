@@ -1,0 +1,40 @@
+=== prologue_lobby
+@bg hotel_lobby_night
+Tokyo. Spring, 2000.
+The lobby of the Ginza Grand Hotel, after midnight.
+Young men in good suits laugh their way to the elevators. They closed a deal today.
+Tetsuo Hayama, fifty years old, mops around their feet. Nobody looks down.
+Tetsuo: ...Twenty-four years. And this floor is the cleanest thing I've made.
+@bg park_morning
+In the morning he puts on his old suit, out of habit, and sits in the park until it's time to go home.
+He still hasn't told anyone.
+
+=== prologue_izakaya
+@bg izakaya
+Shige: ...Tetsu? Tetsu Hayama?
+Tetsuo: Shige.
+Shige: It's been twenty years! You look... You look tired, my friend.
+Tetsuo: The company let me go. Restructuring. Last year.
+Shige: I lost my restaurant when the bubble burst. Everything. I had a tiny ramen shop open six months later.
+Tetsuo: You were always braver than me.
+Shige: Brave? I was hungry. Tetsu, you were the best waiter in Ginza. You never forgot an order. Not once.
+Tetsuo: That was a long time ago.
+Shige stands, puts money on the counter, and stops at the door.
+Shige: Tetsu. You only get one life.
+
+=== prologue_street
+@bg street_night
+Tetsuo walks home the long way. The streetlamp on the corner flickers.
+Across the street, a young woman is fighting with the shutter of a small lunch truck.
+A sign is taped to the window, in careful handwriting: HELP WANTED. CAN'T PAY MUCH.
+? cross_street
+- Cross the street. = yes
+- Keep walking. = no
+[if cross_street=no] He takes three steps. Then he stops.
+[if cross_street=no] Tetsuo: ...You only get one life.
+He crosses the street.
+Haru: We're closed. ...Oh. Are you here about the sign?
+Tetsuo: I used to be a waiter. A long time ago.
+Haru: My father ran this truck for twenty years. He died in the winter. I can cook. I just can't do the rest.
+Haru: I'm Haru. Kimura Haru. Can you start tomorrow?
+@set met_haru yes

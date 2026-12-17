@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/day/puddle.gd" id="1_puddle"]
+[ext_resource type="PackedScene" path="res://Scenes/Interaction_Component/interactable.tscn" id="2_inter"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_reach"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_slow"]
+radius = 8.0
+
+[node name="Puddle" type="Node2D"]
+script = ExtResource("1_puddle")
+
+[node name="Interactable" parent="." instance=ExtResource("2_inter")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("CircleShape2D_reach")
+
+[node name="SlowArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SlowArea"]
+shape = SubResource("CircleShape2D_slow")
